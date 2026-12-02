@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Portafolio de Isidora Irribarra: agentes de IA, RAG y automatización con demos interactivas.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Isidora Irribarra · Portafolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: una columna editorial de 1080px; cada proyecto es una "lámina" con demo viva a la derecha o debajo. Color tomado del cobre y su óxido (verdigris). */
+:root{
+  --bg:#F3F6F5; --surface:#FFFFFF; --ink:#13201E; --muted:#56635F; --line:#D5DEDB;
+  --accent:#0C7A69; --accent-soft:#DCEFEA; --copper:#B5622A; --copper-soft:#F6E6DA;
+  --ok:#0C7A69; --miss:#B23B3B; --miss-soft:#F6DEDE;
+  --display:"Sora",ui-sans-serif,system-ui,sans-serif;
+  --body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1716; --surface:#16211F; --ink:#E6EEEC; --muted:#9AA9A5; --line:#2A3835;
+  --accent:#3FC1A8; --accent-soft:#16352F; --copper:#E08B52; --copper-soft:#3A2618;
+  --ok:#3FC1A8; --miss:#F08080; --miss-soft:#3B1F1F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1716; --surface:#16211F; --ink:#E6EEEC; --muted:#9AA9A5; --line:#2A3835;
+  --accent:#3FC1A8; --accent-soft:#16352F; --copper:#E08B52; --copper-soft:#3A2618;
+  --ok:#3FC1A8; --miss:#F08080; --miss-soft:#3B1F1F; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.1rem;font-weight:600}
+p{margin:0;max-width:66ch}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font:500 .75rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+.muted{color:var(--muted)}
+section{scroll-margin-top:64px;padding-block:clamp(48px,8vw,88px);border-top:1px solid var(--line)}
+.stack{display:flex;flex-direction:column;gap:16px}
+
+/* Hero */
+.hero{padding-block:clamp(48px,9vw,96px) 40px;border-top:0}
+.hero .lead{font-size:1.2rem;color:var(--muted);max-width:60ch}
+.hero .lead b{color:var(--ink);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:10px 18px;font:500 .9rem var(--mono)}
+.links span{color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:24px}
+.fact{background:var(--surface);padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.fact .n{font:700 1.75rem/1 var(--display);font-variant-numeric:tabular-nums;color:var(--accent)}
+.fact .n small{font-size:.95rem;color:var(--muted);font-weight:600}
+.fact .t{font-size:.86rem;color:var(--muted);line-height:1.4}
+@media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Demo RAG */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 12px;border-radius:999px;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.demo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;margin-top:8px}
+@media (max-width:860px){.demo{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+.panel h3{margin-bottom:10px}
+.q{font:600 1.05rem/1.4 var(--display);margin-bottom:12px}
+.answer{font-size:.97rem}
+.answer p{margin:0 0 10px}
+.answer ul{margin:0 0 10px;padding-left:20px}
+.answer li{margin-bottom:6px}
+.cite{font:600 .72rem var(--mono);background:var(--accent-soft);color:var(--accent);border:0;border-radius:4px;padding:1px 5px;margin:0 1px;cursor:pointer;vertical-align:1px}
+.cite[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.src{display:flex;flex-direction:column;gap:10px}
+.srcitem{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.84rem;transition:border-color .2s,background .2s}
+.srcitem.on{border-color:var(--accent);background:var(--accent-soft)}
+.srcitem .meta{font:500 .74rem var(--mono);color:var(--muted);margin-bottom:4px;display:flex;gap:8px;flex-wrap:wrap}
+.srcitem .meta b{color:var(--accent);font-weight:600}
+.srcitem .txt{color:var(--ink);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.srcitem.on .txt{-webkit-line-clamp:unset}
+.how{margin-top:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.how div{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.8rem;min-width:0}
+.how .m{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.how .p{font:700 1.2rem var(--display);font-variant-numeric:tabular-nums}
+.how .hit .p{color:var(--ok)} .how .no{background:var(--miss-soft)} .how .no .p{color:var(--miss)}
+@media (max-width:520px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Chart */
+.chart{overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:520px;height:auto}
+.legend{display:flex;gap:16px;font-size:.82rem;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+
+/* Prioritizer */
+.prio{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px}
+@media (max-width:860px){.prio{grid-template-columns:1fr}}
+.slider{display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+.slider label{display:flex;justify-content:space-between;gap:8px}
+.slider output{font:500 .85rem var(--mono);color:var(--accent);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.rank li{display:grid;grid-template-columns:28px minmax(0,1fr) 120px 48px;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:.88rem;transition:transform .25s}
+.rank .pos{font:700 .95rem var(--display);color:var(--muted);font-variant-numeric:tabular-nums}
+.rank li:first-child .pos,.rank li:nth-child(2) .pos,.rank li:nth-child(3) .pos{color:var(--copper)}
+.rank .name small{display:block;color:var(--muted);font-size:.76rem}
+.bar{height:8px;background:var(--accent-soft);border-radius:4px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--accent)}
+.rank .sc{font:500 .85rem var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.rank li{grid-template-columns:24px minmax(0,1fr) 44px}.rank .bar{display:none}}
+.tag{display:inline-block;font:500 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--copper-soft);color:var(--copper);padding:3px 8px;border-radius:4px}
+
+/* System diagram */
+.diagram{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.diagram svg{display:block;width:100%;min-width:640px;height:auto}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+.col h3{margin-bottom:6px}
+.col p{font-size:.94rem;color:var(--muted)}
+.col b{color:var(--ink)}
+
+/* Ideas */
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.ideas{grid-template-columns:1fr}}
+.idea{border-top:3px solid var(--copper);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.idea p{font-size:.94rem;color:var(--muted)}
+.idea .base{font:500 .76rem var(--mono);color:var(--accent)}
+
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:760px){.edu{grid-template-columns:1fr}}
+.edu p{font-size:.94rem;color:var(--muted)}
+footer{padding-block:40px 56px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+.contact{display:flex;flex-wrap:wrap;gap:10px 24px;font:500 .95rem var(--mono);color:var(--ink);user-select:all}
+.contact span{user-select:all}
+
+/* Nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;padding-block:12px;overflow-x:auto;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav .me{font:700 1rem var(--display);white-space:nowrap;margin-right:auto;color:var(--ink);text-decoration:none}
+.nav a.l{font:500 .85rem var(--body);color:var(--muted);text-decoration:none;white-space:nowrap}
+.nav a.l:hover{color:var(--accent)}
+.nav a.cta{font:600 .85rem var(--body);background:var(--accent);color:var(--bg);padding:7px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+/* Hero con rajo */
+.herowrap{position:relative;overflow:hidden}
+#pit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.herogrid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center}
+@media (max-width:900px){.herogrid{grid-template-columns:1fr}}
+.live{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35);overflow:hidden;min-width:0}
+.live .bar1{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font:500 .72rem var(--mono);color:var(--muted)}
+.live .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.live .body{padding:16px;display:flex;flex-direction:column;gap:12px;min-height:300px}
+.live .ask{font:600 1rem/1.4 var(--display);min-height:2.8em}
+.live .ask .caret{display:inline-block;width:2px;height:1.05em;background:var(--accent);vertical-align:-2px;margin-left:2px;animation:pulse 1s infinite}
+.live .steps{display:flex;flex-wrap:wrap;gap:6px}
+.live .step{font:500 .7rem var(--mono);padding:4px 8px;border-radius:4px;background:var(--bg);color:var(--muted);border:1px solid var(--line);transition:all .3s}
+.live .step.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.live .resp{font-size:.92rem;transition:opacity .4s}
+.live .resp b{color:var(--ink)}
+.live .srcs{display:flex;flex-wrap:wrap;gap:6px;transition:opacity .4s}
+.live .srcs span{font:500 .7rem var(--mono);background:var(--copper-soft);color:var(--copper);padding:3px 8px;border-radius:4px}
+.live .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.live .foot a{font-weight:600}
+.fact{transition:transform .2s}
+.fact:hover{transform:translateY(-2px)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+
+<nav class="nav" aria-label="Secciones"><div class="wrap">
+  <a class="me" href="#inicio">Isidora Irribarra</a>
+  <a class="l" href="#buscador">Demo: buscador</a>
+  <a class="l" href="#fallas">Demo: fallas</a>
+  <a class="l" href="#sistema">Sistema en producción</a>
+  <a class="l" href="#ideas">Pilotos</a>
+  <a class="cta" href="#contacto">Contacto</a>
+</div></nav>
+
+<div class="herowrap" id="inicio">
+<canvas id="pit" aria-hidden="true"></canvas>
+<div class="wrap">
+<header class="hero stack" style="gap:20px">
+  <div class="herogrid">
+    <div class="stack" style="gap:20px">
+      <div class="eyebrow">Ingeniera Civil de Industrias · PUC · Distinción Máxima</div>
+      <h1>Isidora Irribarra</h1>
+      <p class="lead">Construyo <b>agentes de IA que hacen trabajo real</b> en una empresa: leen documentos, cruzan datos y preparan decisiones, con cada dato citado a su fuente y una persona aprobando lo importante.</p>
+      <div class="links">
+        <a href="#buscador">▶ Probar las demos</a>
+        <a href="https://github.com/isidorairribarrajp/buscador-licitaciones" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/isidorairribarra" target="_blank" rel="noopener">LinkedIn</a>
+        <span>Santiago, Chile</span>
+      </div>
+    </div>
+    <div class="live" aria-label="Demo en vivo del buscador">
+      <div class="bar1"><span class="dot"></span>buscador-licitaciones · en vivo · 30 PDFs · 3.901 fragmentos</div>
+      <div class="body">
+        <div class="ask" id="lq"></div>
+        <div class="steps" id="lsteps"><span class="step">BM25</span><span class="step">embeddings</span><span class="step">fusión RRF</span><span class="step">reranker</span><span class="step">Claude cita</span></div>
+        <div class="resp" id="lr" style="opacity:0"></div>
+        <div class="srcs" id="ls" style="opacity:0"></div>
+      </div>
+      <div class="foot"><span>Respuestas reales del sistema</span><a href="#buscador">Probar tú ↓</a></div>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="fact"><div class="n"><span data-c="5">5</span>×</div><div class="t">postulaciones a licitaciones sin contratar personal, con el sistema de agentes</div></div>
+    <div class="fact"><div class="n">47k<small> → </small><span data-c="750">750</span></div><div class="t">tokens por llamada automática al modelo, con la misma calidad</div></div>
+    <div class="fact"><div class="n">52<small>% → </small><span data-c="84">84</span><small>%</small></div><div class="t">aciertos del buscador entre los 5 primeros, de solo palabras a búsqueda híbrida + reranker</div></div>
+    <div class="fact"><div class="n">$<span data-c="456">456</span><small> M</small></div><div class="t">en 6 licitaciones adjudicadas en el primer año de la línea que creé</div></div>
+  </div>
+</header>
+</div>
+</div>
+
+<div class="wrap">
+
+<!-- DEMO 1 -->
+<section id="buscador" class="stack" style="gap:22px">
+  <div class="eyebrow">Demo 1 · Proyecto en GitHub</div>
+  <h2>Un buscador que responde preguntas sobre 30 bases de licitación y cita la página</h2>
+  <p class="muted">Las bases de licitación son PDFs largos, muchos escaneados. El buscador las pasa por OCR, las corta en 3.901 fragmentos y combina dos búsquedas: por palabras (BM25) y por significado (embeddings multilingües). Un reranker ordena los mejores y Claude redacta la respuesta usando solo esos fragmentos. Elige una pregunta: lo que ves son resultados reales del sistema.</p>
+  <div class="chips" id="chips" role="group" aria-label="Preguntas de ejemplo"></div>
+  <div class="demo">
+    <div class="panel">
+      <div class="q" id="q"></div>
+      <div class="answer" id="ans"></div>
+      <div class="how" id="how" aria-label="Posición del fragmento correcto según cada método"></div>
+      <p class="muted" style="font-size:.8rem;margin-top:8px">Posición en que cada método encontró el fragmento correcto (— = no lo encontró entre los 10 primeros).</p>
+    </div>
+    <div class="panel">
+      <h3>Fuentes recuperadas</h3>
+      <p class="muted" style="font-size:.82rem;margin-bottom:10px">Toca una cita [n] en la respuesta para ver el fragmento de donde salió.</p>
+      <div class="src" id="src"></div>
+    </div>
+  </div>
+
+  <div class="panel stack" style="gap:12px">
+    <h3>Cómo lo medí</h3>
+    <p class="muted" style="font-size:.94rem">Armé un set de 25 preguntas con su respuesta conocida y medí, para cada método, si el fragmento correcto aparece primero (Recall@1) o entre los 5 primeros (Recall@5). Cada mejora se aceptó solo si subía estos números.</p>
+    <div class="legend"><span><i style="background:var(--muted)"></i>Recall@1</span><span><i style="background:var(--accent)"></i>Recall@5</span></div>
+    <div class="chart" id="chart"></div>
+  </div>
+</section>
+
+<!-- DEMO 2 -->
+<section id="fallas" class="stack" style="gap:22px">
+  <div class="eyebrow">Demo 2 · Basada en mi práctica en Komatsu</div>
+  <h2>¿Qué falla se atiende primero?</h2>
+  <p class="muted">En Komatsu desarrollé un modelo de criticidad de fallas (Salesforce + Power BI) que pondera cuatro factores para priorizar la mantención. Esta es una versión interactiva: mueve los pesos y mira cómo cambia el orden. <span class="tag">Datos de ejemplo</span></p>
+  <div class="prio">
+    <div class="panel stack" style="gap:16px" id="sliders"></div>
+    <ol class="rank" id="rank" aria-live="polite"></ol>
+  </div>
+</section>
+
+<!-- SISTEMA -->
+<section id="sistema" class="stack" style="gap:22px">
+  <div class="eyebrow">En producción · JPMetals</div>
+  <h2>El sistema de agentes que corre todos los días en una pyme industrial</h2>
+  <p class="muted">JPMetals vende soluciones de aire comprimido y filtración, para hospitales y para minería. Diseñé y construí su sistema de IA sobre Claude: agentes especializados conectados al correo, a Drive y a la base de datos, que trabajan sobre un grafo del negocio y dejan todo listo para que una persona apruebe.</p>
+  <div class="diagram">
+  <svg viewBox="0 0 900 300" role="img" aria-label="Diagrama: fuentes de datos, grafo del negocio, agentes especializados, agente revisor y aprobación humana">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+    <g font-family="Inter,system-ui,sans-serif" font-size="13" fill="var(--ink)">
+      <text x="20" y="28" font-family="JetBrains Mono,monospace" font-size="11" fill="var(--copper)" letter-spacing="1.5">FUENTES</text>
+      <g>
+        <rect x="20" y="44" width="150" height="38" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="34" y="68">Correo</text>
+        <rect x="20" y="92" width="150" height="38" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="34" y="116">Drive y PDFs</text>
+        <rect x="20" y="140" width="150" height="38" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="34" y="164">API Mercado Público</text>
+        <rect x="20" y="188" width="150" height="38" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="34" y="212">Base PostgreSQL</text>
+        <rect x="20" y="236" width="150" height="38" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="34" y="260">Calendario</text>
+      </g>
+      <text x="215" y="28" font-family="JetBrains Mono,monospace" font-size="11" fill="var(--copper)" letter-spacing="1.5">CONTEXTO</text>
+      <rect x="215" y="110" width="160" height="80" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <text x="232" y="140" font-weight="600">Grafo del negocio</text>
+      <text x="232" y="160" font-size="12" fill="var(--muted)">licitaciones, OC, correos,</text>
+      <text x="232" y="176" font-size="12" fill="var(--muted)">documentos y tareas</text>
+      <g stroke="var(--muted)" stroke-width="1.2" fill="none" marker-end="url(#ar)">
+        <path d="M170 63 C195 63 195 130 213 135"/><path d="M170 111 L213 140"/><path d="M170 159 L213 152"/><path d="M170 207 L213 165"/><path d="M170 255 C195 255 195 175 213 172"/>
+        <path d="M375 150 L418 150"/>
+      </g>
+      <g class="flow"><circle r="3.5" fill="var(--accent)"><animateMotion dur="2.2s" begin="0s" repeatCount="indefinite" path="M170 63 C195 63 195 130 213 135"/></circle><circle r="3.5" fill="var(--accent)"><animateMotion dur="1.8s" begin="0.6s" repeatCount="indefinite" path="M170 159 L213 152"/></circle><circle r="3.5" fill="var(--accent)"><animateMotion dur="2.4s" begin="1.1s" repeatCount="indefinite" path="M170 255 C195 255 195 175 213 172"/></circle><circle r="3.5" fill="var(--accent)"><animateMotion dur="1.2s" begin="0.3s" repeatCount="indefinite" path="M375 150 L418 150"/></circle><circle r="3.5" fill="var(--accent)"><animateMotion dur="1.2s" begin="0.9s" repeatCount="indefinite" path="M620 145 L660 145"/></circle><circle r="3.5" fill="var(--accent)"><animateMotion dur="1.2s" begin="1.5s" repeatCount="indefinite" path="M790 145 L828 145"/></circle></g>
+      <text x="420" y="28" font-family="JetBrains Mono,monospace" font-size="11" fill="var(--copper)" letter-spacing="1.5">AGENTES (MCP)</text>
+      <g>
+        <rect x="420" y="44" width="200" height="34" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="434" y="66">Lector de bases</text>
+        <rect x="420" y="86" width="200" height="34" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="434" y="108">Revisor de cotizaciones</text>
+        <rect x="420" y="128" width="200" height="34" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="434" y="150">Analista de mercado</text>
+        <rect x="420" y="170" width="200" height="34" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="434" y="192">Contratos y bodega</text>
+        <rect x="420" y="212" width="200" height="34" rx="6" fill="var(--surface)" stroke="var(--line)"/><text x="434" y="234">Correo: propone respuestas</text>
+        <text x="420" y="270" font-size="12" fill="var(--muted)">+ procesos programados cada día</text>
+      </g>
+      <g stroke="var(--muted)" stroke-width="1.2" fill="none" marker-end="url(#ar)"><path d="M620 145 L660 145"/><path d="M790 145 L828 145"/></g>
+      <text x="662" y="28" font-family="JetBrains Mono,monospace" font-size="11" fill="var(--copper)" letter-spacing="1.5">CONTROL</text>
+      <rect x="662" y="105" width="128" height="80" rx="8" fill="var(--copper-soft)" stroke="var(--copper)"/>
+      <text x="676" y="135" font-weight="600">Agente revisor</text>
+      <text x="676" y="155" font-size="12" fill="var(--muted)">firmas, fechas,</text>
+      <text x="676" y="171" font-size="12" fill="var(--muted)">vigencias, citas</text>
+      <rect x="830" y="115" width="60" height="60" rx="30" fill="var(--accent)"/>
+      <text x="860" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="var(--bg)">Persona</text>
+      <text x="860" y="200" text-anchor="middle" font-size="11" fill="var(--muted)">aprueba</text>
+    </g>
+  </svg>
+  </div>
+  <div class="cols">
+    <div class="col"><h3>Resultado</h3><p>La línea de filtros <b>quintuplicó sus postulaciones</b> sin contratar más personal, y pasó de 0 a <b>6 licitaciones adjudicadas por $456 millones</b> en su primer año, con 9 % del mercado público.</p></div>
+    <div class="col"><h3>Datos</h3><p>Un proceso en Python descarga licitaciones y órdenes de compra de la API de Mercado Público a PostgreSQL. Con eso dimensioné un mercado de <b>unos $550 millones al año</b> y armé un dashboard de precios. Un agente audita la calidad de cada carga.</p></div>
+    <div class="col"><h3>Costo y seguridad</h3><p>Bajé cada llamada automática de <b>47 mil a 750 tokens</b> partiendo desde el grafo en vez de releer todo. Los agentes citan textual, las claves no salen del equipo y nada se envía sin aprobación.</p></div>
+  </div>
+</section>
+
+<!-- BHP -->
+<section id="ideas" class="stack" style="gap:22px">
+  <div class="eyebrow">Lo que podría aportar</div>
+  <h2>Tres pilotos que haría en una operación minera</h2>
+  <p class="muted">En JPMetals apoyo los proyectos de aire comprimido para minería, y en Komatsu trabajé con datos de fallas de equipos mineros. Con esa base, estos son pilotos chicos, medibles y en los que ya tengo el método probado.</p>
+  <div class="ideas">
+    <div class="idea"><span class="base">Base: Demo 1</span><h3>Asistente de manuales y procedimientos</h3><p>Preguntas en lenguaje natural sobre manuales de equipos, procedimientos y estándares, con la página citada. Se mide con un set de preguntas reales del equipo de mantención antes de abrirlo.</p></div>
+    <div class="idea"><span class="base">Base: Demo 2 + sistema</span><h3>Priorización de fallas con contexto</h3><p>Ranking de criticidad que además lee las órdenes de trabajo y los informes técnicos, y explica por qué una falla sube. La persona decide; el agente prepara el caso.</p></div>
+    <div class="idea"><span class="base">Base: agente revisor</span><h3>Revisión de documentos de contratistas</h3><p>Chequeo automático de que cada entrega de un contratista traiga firmas, fechas, certificados vigentes y lo que pide el contrato, antes de que llegue a revisión humana.</p></div>
+  </div>
+</section>
+
+<section id="formacion" class="stack" style="gap:22px">
+  <div class="eyebrow">Formación</div>
+  <div class="edu">
+    <div class="stack" style="gap:6px"><h3>Ingeniería Civil de Industrias · PUC (2020–2025)</h3><p>Distinción Máxima, lugar 93 de 924 (10 % superior). Major en Investigación Operativa, Minor en Innovación Tecnológica y Diploma en Tecnologías de la Información.</p></div>
+    <div class="stack" style="gap:6px"><h3>Herramientas</h3><p>Python, SQL, PostgreSQL / Supabase, Claude y Claude Code, MCP, RAG con embeddings y búsqueda híbrida, Streamlit, Power BI, Playwright, pytest. Inglés avanzado (C1).</p></div>
+  </div>
+</section>
+
+<footer id="contacto" class="stack" style="gap:12px">
+  <div class="eyebrow">Contacto</div>
+  <div class="contact"><span>isidorairribarra14@gmail.com</span><span>linkedin.com/in/isidorairribarra</span></div>
+</footer>
+</div>
+
+<script>
+const DEMO = {"preguntas": [{"pregunta": "¿Hay que despachar hasta Tierra del Fuego?", "corta": "¿Hay que despachar a Tierra del Fuego?", "respuesta": "Sí. Las bases de Porvenir exigen que el proveedor adjudicado incluya el flete hasta la Región de Magallanes y la Antártica Chilena, Provincia de Tierra del Fuego, ciudad de Porvenir [1][2]. Los productos se despachan al Hospital de Porvenir, Carlos Wood N°480 [1].\n\n- **Flete:** el oferente debe considerar su valor en la oferta, hasta las dependencias del hospital en la XII Región, Provincia de Tierra del Fuego [5].\n- **Plazo de entrega:** al ofertar hay que considerar el plazo hasta la XII Región, Provincia de Tierra del Fuego, comuna de Porvenir. Si hay atraso, se aplican multas [3].\n- **Recepción:** el horario es de lunes a jueves de 8:30 a 12:30 y de 14:00 a 16:30, y los viernes de 8:30 a 12:30 y de 14:00 a 15:30. Hay que coordinar con Bodegas de Abastecimiento D (José Guerrero, fono 61-2452309). Solo reciben mercadería con guía y si la OC está aceptada en el portal Mercado Público [1].", "fuentes": [{"doc": "Hospital de Porvenir (874750-43-L124)", "pagina": 1, "texto": "24 x 24 x 12 3 unidades Filtro desechable 20 x 24 x 2 13 unidades Filtro desechable 35% 20 x 25 x2 6 unidades TOTAL 52 RECEPCION DE PRODUCTOS El proveedor adjudicado debe considerar el flete hasta la Región de Magallanes y la Antártica Chilena, Provincia de Tierra del Fuego, Ciudad Porvenir. Los productos, deben ser despachados a la siguiente dirección: HOSPITAL DE PORVENIR Carlos Wood N°480, Porvenir, Horario: Lunes a Jueves de 8:30 a 12:30 hrs. y 14:00 a 16:30 hrs. Viernes de 8:30 a 12:30 hrs. y 14:00 a 15:30 hrs. Coordinar con Bodegas de Abastecimiento D, José Guerrero al fono 61- 2452309 ("}, {"doc": "Hospital de Porvenir (874750-46-L125)", "pagina": 18, "texto": "interior saludable y cómodo. Recepción de Productos El proveedor adjudicado debe considerar el flete hasta la Región de Magallanes y la Antártica Chilena, Provincia de Tierra del Fuego, Ciudad Porvenir. Los productos, deben ser despachados a la siguiente dirección: HOSPITAL DE PORVENIR"}, {"doc": "Hospital de Porvenir (874750-43-L124)", "pagina": 10, "texto": "de la orden de compra y la aceptación de ésta por parte del proveedor. Plazo de Entrega Al momento de realizar su oferta, el proveedor debe considerar el plazo de entrega hasta la XII Región de Magallanes, Provincia de Tierra del Fuego, Comuna de Porvenir. En el caso de incurrir en incumplimiento, se procederá a la aplicación de multas por atraso en el plazo de entrega, los cuales se indican en la Cláusula \"Efectos derivados de incumplimientos del proveedor\" Por lo tanto es importante que el proveedor considere muy bien el criterio Plazo de Entrega y oferte de acuerdo a la pauta indicada en es"}, {"doc": "Hospital Franco (Rancagua)", "pagina": 31, "texto": "2.PARTICIPANTES. Según lo establecido en las Bases Administrativas 1. OBLIGACION DEL ADJUDICATARIO El proveedor deberá asegurar el stock de los productos en su Bodega y despachar en forma oportuna, de acuerdo a lo solicitado en ta orden de compra, si por razones de stock o de mercado, alguno de los productos se discontinúa, el proveedor deberá informar por escrito al Hospital, específicamente a la Unidad de Compra de Bienes, una alternativa de características similares o superiores a lo adjudicado, en un plazo de 24 horas una vez enviada la orden de compra, conservando el precio ofertado, alte"}, {"doc": "Hospital de Porvenir (874750-43-L124)", "pagina": 1, "texto": "deberá ser apto y adecuado para la conservación de su contenido y garantizar su inviolabilidad como producto terminado. FLETE El proveedor interesado en ofertar debe considerar el valor del flete, hasta las dependencias del Hospital de Porvenir, ubicado en la XII Región de Magallanes y La Antártica Chilena, Provincia de Tierra del Fuego. FICHA TECNICA Como se señala en el V “EVALUACIÓN DE OFERTAS Y ADJUDICACIÓN” punto Criterios de Evaluación de las presentes bases “se solicita adjuntar ficha técnica de cada producto ofertado”; si no se cumple con este requisito, la oferta será rechazada en la "}], "pos": {"palabras": 2, "significado": null, "hibrida": 2, "rerank": 1}}, {"pregunta": "¿Qué sanciones hay por atrasos en Florencio Vargas?", "corta": "Multas por atraso", "respuesta": "Las sanciones por atraso en las bases de Florencio Vargas son estas:\n\n- **Multa por retraso en la entrega o inicio de servicios:** si hay mora o atraso injustificado en la entrega de productos o bienes, o en el inicio de los servicios, se aplica una multa del 1,5% del valor total del contrato (o del hito afectado) por cada día de atraso. El tope es el 10% del monto total del contrato, por evento [1][2].\n- **Multa por infracción a las medidas de calidad y traslado:** la fórmula es la misma, 1,5% por cada día de atraso con tope del 10% por evento [1].\n- **Reincidencia:** si un mismo incumplimiento se repite más de dos veces dentro del mismo período de facturación, la multa de la tercera infracción y de las siguientes sube un 50% sobre el valor base [1].\n- **Cobro:** las multas se descuentan directamente del pago más próximo [2][4].\n- **Procedimiento:**\n  1. El Administrador del Contrato notifica por escrito, con la falta y el monto estimado.\n  2. El Contratista tiene de 3 a 5 días hábiles para presentar descargos.\n  3. La Mandante confirma, rebaja o desestima la multa. Esa decisión es definitiva [4].\n- **Término anticipado:** la Mandante puede terminar el contrato sin indemnización si el monto acumulado de multas excede el \"10% - 20%\" del monto total. El texto no fija un porcentaje único. También puede hacerlo si hay un atraso injustificado en el inicio o desarrollo de las actividades de más de 20 días corridos [3].\n- **Efecto en la evaluación:** el historial de multas en ChileProveedores de los últimos 24 meses puntúa en el factor \"Comportamiento Contractual Anterior\" (15%). Va de 15 puntos sin multas a 0 puntos si hay término anticipado atribuible al proveedor [5].", "fuentes": [{"doc": "Hospital Florencio Vargas Diaz", "pagina": 4, "texto": "se aplicará una multa equivalente al 1.5% del valor total del contrato (o del hito afectado) por cada día de atraso, con un tope máximo del 10% del monto total del contrato, por evento. • Infracción a las Medidas de calidad y traslado: Por cada falta o incumplimiento reportado respecto de los protocolos operativos, de seguridad o estándares técnicos especificados en las bases, se aplicará una multa de equivalente al 1.5% del valor total del contrato (o del hito afectado) por cada día de atraso, con un tope máximo del 10% del monto total del contrato, por evento. • Reincidencia: En caso de reit"}, {"doc": "Hospital Florencio Vargas Diaz", "pagina": 4, "texto": "4/3 OP HFVD 1.2. Documentación Requerida para Pago Para dar curso a cada pago, el Contratista deberá presentar los siguientes antecedentes: 1. Factura electrónica correspondiente a la orden de compra o hito aprobado. 2. Certificado de Recepción Conforme emitido por el Administrador del Contrato. 2. MULTAS Y SANCIONES El incumplimiento de las obligaciones contractuales, plazos o niveles de servicio exigidos en estas Bases dará lugar a la aplicación de multas, las que serán descontadas directamente del pago más próximo. 2.1. Tipos de Incumplimiento y Criterios de Multa • Retraso en la Entrega o "}, {"doc": "Hospital Florencio Vargas Diaz", "pagina": 5, "texto": "5/3 OP HFVD 3. TÉRMINO ANTICIPADO DEL CONTRATO (RESCILIACIÓN / RESCISIÓN) La Mandante podrá poner término anticipado al contrato sin derecho a indemnización para el Contratista en los siguientes casos: • Si el monto acumulado de las multas aplicadas excede el 10% - 20% del monto total del contrato. • Atraso injustificado en el inicio o desarrollo de las actividades que supere los 20 días corridos. • Quiebra, insolvencia o inicio de procedimiento de reorganización judicial del Contratista. • Incumplimiento grave de las obligaciones laborales y previsionales del personal a su cargo. • Mutuo acue"}, {"doc": "Hospital Florencio Vargas Diaz", "pagina": 4, "texto": "se incrementará en un 50% respecto del valor base. 2.2. Procedimiento de Aplicación de Multas 1. Notificación: Detectado el incumplimiento, el Administrador del Contrato notificará por escrito (vía correo electrónico o carta formal) al Contratista, detallando la falta y el monto estimado de la multa. 2. Descargos: El Contratista dispondrá de un plazo de 3 a 5 días hábiles contados desde la notificación para presentar sus descargos u alegaciones fundadas. 3. Resolución: Tras analizar los descargos (o vencido el plazo sin respuesta), la Mandante resolverá confirmando, rebajando o desestimando la"}, {"doc": "Hospital Florencio Vargas Diaz", "pagina": 13, "texto": "hábiles. 6. Factor Certificaciones (Ponderación: 10%) Evaluación de estándares normativos del producto suministrado (p. ej., norma UNE-EN 1822-1:2020 o equivalente ISO): • 10 puntos: Adjunta certificados vigentes de laboratorio / ISO / UNE-EN del filtraje y calidad técnica. • 0 puntos: No adjunta certificaciones que respalden los estándares técnicos solicitados. 7. Factor Comportamiento Contractual Anterior (Ponderación: 15%) Revisión del historial del proveedor en el Registro de ChileProveedores durante los últimos 24 meses: • 15 puntos: No registra sanciones, multas ni términos anticipados. "}], "pos": {"palabras": 3, "significado": 1, "hibrida": 1, "rerank": 1}}, {"pregunta": "¿Qué certificados de laboratorio piden para acreditar la calidad del filtro en Florencio Vargas?", "corta": "Certificados de calidad exigidos", "respuesta": "Las bases piden **certificados de calidad**, que son una certificación de ensayos según la norma **ISO 16890, ASHRAE 52.2 o EN 1822**. La debe expedir un laboratorio independiente o estar certificada por el fabricante [1].\n\n- **Cuándo se presentan:** son antecedentes obligatorios que se adjuntan a la propuesta técnica en el portal Mercado Público [2].\n- **Ficha técnica:** además del certificado se exige la ficha técnica original del fabricante. Debe indicar la pérdida de carga inicial, la pérdida de carga final recomendada, la eficiencia y las dimensiones exactas [1][2].\n- **Puntaje:** el factor Certificaciones pondera 10 %. Evalúa estándares como la norma UNE-EN 1822-1:2020 o una equivalente ISO [3].\n  - Si se adjuntan certificados vigentes de laboratorio, ISO o UNE-EN sobre el filtraje y la calidad técnica, se obtienen 10 puntos [3].\n  - Si no se adjuntan certificaciones que respalden los estándares técnicos, se obtienen 0 puntos [3].\n- **Ejecución:** las bases repiten que el proveedor debe acreditar la calidad de los filtros mediante certificado [4].\n\nLos fragmentos no precisan si el certificado debe corresponder a cada modelo o medida de filtro, ni cuánta vigencia debe tener. Tampoco dicen qué laboratorios se aceptan. No aparece en los documentos recuperados.", "fuentes": [{"doc": "Hospital Florencio Vargas Diaz", "pagina": 8, "texto": "del fabricante indicando pérdida de carga inicial, pérdida de carga final recomendada, eficiencia y dimensiones exactas. 2. Certificados de Calidad: Certificación de ensayos según norma ISO 16890, ASHRAE 52.2 o EN 1822 expedida por un laboratorio independiente o certificado por el fabricante. PLAZO Y CONDICIONES DE ENTREGA • Lugar de entrega: Bodega de Mantenimiento del Hospital Florencio Vargas, ubicada en: Juan Martínez 2200, Diego de Almagro, III Región • Plazo de entrega: El plazo máximo de entrega será de 10 días hábiles contados desde la emisión de la Orden de Compra. • Garantía Técnica:"}, {"doc": "Hospital Florencio Vargas Diaz", "pagina": 8, "texto": "8/3 OP HFVD REQUISITOS GENERALES Y EMBALAJE • Empaque y Almacenamiento: Los filtros (en especial los de clase HEPA) deberán ser entregados en bolsas plásticas herméticas selladas de fábrica y dentro de cajas de cartón corrugado de alta resistencia para evitar contaminación o daño mecánico durante el transporte. • Rotulación: Cada filtro debe incluir una etiqueta legible con: nombre del fabricante, modelo, dimensiones, dirección de flujo de aire recomendada y clasificación de eficiencia según norma. CERTIFICACIONES Y DOCUMENTACIÓN TÉCNICA A PRESENTAR Los oferentes deberán adjuntar obligatoriame"}, {"doc": "Hospital Florencio Vargas Diaz", "pagina": 13, "texto": "hábiles. 6. Factor Certificaciones (Ponderación: 10%) Evaluación de estándares normativos del producto suministrado (p. ej., norma UNE-EN 1822-1:2020 o equivalente ISO): • 10 puntos: Adjunta certificados vigentes de laboratorio / ISO / UNE-EN del filtraje y calidad técnica. • 0 puntos: No adjunta certificaciones que respalden los estándares técnicos solicitados. 7. Factor Comportamiento Contractual Anterior (Ponderación: 15%) Revisión del historial del proveedor en el Registro de ChileProveedores durante los últimos 24 meses: • 15 puntos: No registra sanciones, multas ni términos anticipados. "}, {"doc": "Hospital Florencio Vargas Diaz", "pagina": 11, "texto": "11/3 OP HFVD El personal del Proveedor deberá trabajar debidamente uniformado y portar a la vista su credencial con fotografía y nombre del trabajador, la cual deberá ser acorde con la actividad que desempeña El Proveedor deberá coordinar todas las actividades de ejecución de los servicios con el Referente Técnico, al cual le corresponderá verificar el inicio y término de las actividades. Asimismo, aquel será el único interlocutor válido para interactuar en materias técnicas con el Proveedor. El proveedor debe acreditar la calidad de los filtros mediante certificado La ejecución de los servici"}, {"doc": "Hospital Florencio Vargas Diaz", "pagina": 7, "texto": "y bolsa. El oferente se debe hacer cargo de la entrega de los filtros en buen estado, en las dependencias del hospital. Los filtros deben contar con garantía en caso de llegar dañados, en medidas distintas a las solicitadas o cualquier desperfecto, corriendo con el costo el proveedor. Tipo UND Medida Tipo UND Medida Tipo UND Medida G4 18 362X441x48 BOLSA F7 6 428X287X300 BOLSA F9 6 428X287X600 G4 14 394X495x48 BOLSA F7 6 428X428X300 BOLSA F9 6 428X428X600 G4 18 394x622x48 BOLSA F7 4 490x490x300 BOLSA F9 4 490X490X600 G4 3 492x594x48 BOLSA F7 4 592X592X300 BOLSA F9 4 592X592X600 G4 2 492x595x48"}], "pos": {"palabras": 1, "significado": 2, "hibrida": 1, "rerank": 1}}, {"pregunta": "¿Cuánto tiempo de garantía post venta piden para los filtros de las celdas de radiofármacos?", "corta": "Garantía post venta en la CCHEN", "respuesta": "Las bases de la CCHEN piden una garantía post venta de **al menos 365 días corridos** [1][2][3][4]. Cubre que los filtros suministrados cumplan las especificaciones técnicas y no tengan defectos de fabricación ni otra deficiencia imputable al proveedor [1][2].\n\n- **Reemplazo:** durante ese período el adjudicatario debe reemplazar sin costo para la CCHEN los productos que fallen o no cumplan, dentro del plazo que fije la contraparte técnica institucional [1][2].\n- **Inicio:** la garantía rige desde la recepción conforme [1][2].\n- **Incumplimiento:** si el adjudicado no cumple los requerimientos de la CCHEN en ese período, la CCHEN queda facultada para ingresar una anotación en la ficha del proveedor en la plataforma. El texto se corta ahí, así que no aparece qué efecto tiene esa anotación [1][2].\n\nLos fragmentos hablan de «los filtros suministrados» y no mencionan «celdas de radiofármacos». Por eso no puedo confirmar con ellos que la garantía se refiera a esos filtros en particular.\n\nEl fragmento del Hospital Herminda Martín (3 meses para prefiltros, 6 para filtros de bolsa y 1 año para filtros absolutos) corresponde a otra licitación y a manejadoras de aire, no a la CCHEN [5].", "fuentes": [{"doc": "CCHEN", "pagina": 3, "texto": "ofertado, que permita verificar el cumplimiento de las especificaciones técnicas solicitadas. ● Las ofertas deberán considerar una garantía post venta de a lo menos 365 días corridos, la cual tiene por objeto asegurar que los filtros suministrados cumplan con las especificaciones técnicas establecidas en las presentes Bases y se encuentren libres de defectos de fabricación o cualquier otra deficiencia imputable al proveedor. Durante dicho período, el adjudicatario deberá, sin costo para la CCHEN, reemplazar los productos que presenten fallas o no cumplan con las condiciones exigidas, dentro de"}, {"doc": "CCHEN", "pagina": 12, "texto": "parciales. ● El oferente deberá adjuntar en su oferta la ficha técnica, catálogo, folleto o documentación técnica oficial de cada producto y/o insumo ofertado, que permita verificar el cumplimiento de las especificaciones técnicas solicitadas. ● Las ofertas deberán considerar una garantía post venta de a lo menos 365 días corridos, la cual tiene por objeto asegurar que los filtros suministrados cumplan con las especificaciones técnicas establecidas en las presentes Bases y se encuentren libres de defectos de fabricación o cualquier otra deficiencia imputable al proveedor. Durante dicho período"}, {"doc": "CCHEN", "pagina": 3, "texto": "en las presentes Bases Técnicas. No se aceptarán ofertas parciales. ● El oferente deberá adjuntar en su oferta la ficha técnica, catálogo, folleto o documentación técnica oficial de cada producto y/o insumo ofertado, que permita verificar el cumplimiento de las especificaciones técnicas solicitadas. ● Las ofertas deberán considerar una garantía post venta de a lo menos 365 días corridos, la cual tiene por objeto asegurar que los filtros suministrados cumplan con las especificaciones técnicas establecidas en las presentes Bases y se encuentren libres de defectos de fabricación o cualquier otra "}, {"doc": "CCHEN", "pagina": 3, "texto": "reactivos y accesorios solicitados en las presentes Bases Técnicas. No se aceptarán ofertas parciales. ● El oferente deberá adjuntar en su oferta la ficha técnica, catálogo, folleto o documentación técnica oficial de cada producto y/o insumo ofertado, que permita verificar el cumplimiento de las especificaciones técnicas solicitadas. ● Las ofertas deberán considerar una garantía post venta de a lo menos 365 días corridos, la cual tiene por objeto asegurar que los filtros suministrados cumplan con las especificaciones técnicas establecidas en las presentes Bases y se encuentren libres de defect"}, {"doc": "Hospital Herminda Martín (1057509-266-LE24)", "pagina": 25, "texto": "Los oferentes como requisito obligado para postular deberán entregar en su oferta información Técnica completa de cada uno de los tipos de los filtros (en español). Los filtros absolutos deben ser certificados en fábrica, para lo cual deben adjuntar certificado y al momento de la entrega deberán enviar la información individual de cada filtro absoluto, (N* fabricación, N” lote, N* de filtro) La Garantía Técnica a contar de la fecha de entrega para los Pre Filtros, Filtros de Bolsa, Filtros Absolutos no deberá ser menor a, tres meses, seis meses y un año respectivamente, tiempo tomado desde el "}], "pos": {"palabras": null, "significado": 3, "hibrida": 5, "rerank": 2}}, {"pregunta": "¿Pueden pedir que les mandemos muestras del producto para verificar las especificaciones?", "corta": "¿Pueden pedir muestras?", "respuesta": "Sí. Las bases del Hospital de Alto Hospicio le dan esa facultad, y las dos licitaciones de Alto Hospicio recuperadas la contemplan.\n\n- **Cuándo y para qué:** El Hospital puede solicitar muestras de los productos después del cierre de las ofertas, para la evaluación técnica, si lo estima pertinente [1][3]. Sirven como control de calidad, para corroborar que los productos ofertados cumplen las especificaciones técnicas [1][3].\n- **Quién paga:** El oferente asume todo gasto asociado a asegurar la entrega de las muestras en las Bodegas del Hospital [2][3].\n- **Cómo se pide:** El Hospital entrega las indicaciones por el portal de compras públicas, vía foro inverso, en el campo «Aclaración Ofertas». Informa al menos qué productos se solicitan y cuántas muestras despachar por producto [2].\n- **Responsabilidad del oferente:** Cada oferente debe verificar y responder las aclaratorias sobre esta materia [2].\n- **Plazo de entrega:** Corresponde al plazo máximo de entrega informado entre los oferentes que estén en evaluación [2]. El fragmento se corta ahí, así que no puedo confirmar el resto de la regla.\n\nLos fragmentos de CCHEN solo exigen adjuntar ficha técnica, catálogo o documentación técnica oficial de cada producto [4][5]. No aparece en los documentos recuperados si CCHEN puede pedir muestras.", "fuentes": [{"doc": "Alto Hospicio", "pagina": 37, "texto": "Calle Alemania 3240, Alto Hospicio, Región de Tarapacá. LICITACIÓN PÚBLICA ID. N° 1350296-8-LP26 “CONVENIO DE SUMINISTRO DE FILTROS PARA UNIDADES MANEJADORAS DE AIRE DEL HOSPITAL DE ALTO HOSPICIO, POR 24 MESES” REGIÓN DE TARAPACÁ. Página 37 de 51 recomienda a los oferentes declarar un monto mínimo de despacho (neto) coherente, dado que dicha propuesta de alto monto perjudicaría los intereses del Hospital Alto Hospicio ante la operatividad del convenio. ARTÍCULO N°3: ENTREGA DE MUESTRAS El Hospital, si así lo estima pertinente, tendrá la facultad de solicitar muestras de los productos posterior"}, {"doc": "Alto Hospicio", "pagina": 37, "texto": "de las especificaciones técnicas solicitadas de los productos ofertados pertinentes. Asimismo, el oferente deberá asumir todo gasto asociado para asegurar la entrega de las muestras de los productos ofertados solicitados en las Bodegas del Hospital Alto Hospicio. En el caso de requerir muestras, el Hospital Alto Hospicio entregará todas las indicaciones necesarias mediante el portal de compras públicas vía foro inverso, específicamente en el campo/icono “Aclaración Ofertas”, informando al menos que productos específicamente se solicitaran y la cantidad de muestras a despachar por producto. Por"}, {"doc": "Alto Hospicio 2", "pagina": 35, "texto": "y resguardo del interés fiscal establecidos en la Ley N° 19.886. Por este motivo, se recomienda a los oferentes declarar un monto mínimo de despacho (neto) razonable y coherente, toda vez que las propuestas con valores desproporcionados podrían afectar la operatividad y continuidad del convenio de suministro durante su vigencia. ARTÍCULO N°3: ENTREGA DE MUESTRAS El Hospital, si así lo estima pertinente, tendrá la facultad de solicitar muestras de los productos posterior al cierre de las ofertas para la evaluación técnica. Las muestras servirán como control de calidad, es decir, corroborar feha"}, {"doc": "CCHEN", "pagina": 3, "texto": "en las presentes Bases Técnicas. No se aceptarán ofertas parciales. ● El oferente deberá adjuntar en su oferta la ficha técnica, catálogo, folleto o documentación técnica oficial de cada producto y/o insumo ofertado, que permita verificar el cumplimiento de las especificaciones técnicas solicitadas. ● Las ofertas deberán considerar una garantía post venta de a lo menos 365 días corridos, la cual tiene por objeto asegurar que los filtros suministrados cumplan con las especificaciones técnicas establecidas en las presentes Bases y se encuentren libres de defectos de fabricación o cualquier otra "}, {"doc": "CCHEN", "pagina": 3, "texto": "reactivos y accesorios solicitados en las presentes Bases Técnicas. No se aceptarán ofertas parciales. ● El oferente deberá adjuntar en su oferta la ficha técnica, catálogo, folleto o documentación técnica oficial de cada producto y/o insumo ofertado, que permita verificar el cumplimiento de las especificaciones técnicas solicitadas. ● Las ofertas deberán considerar una garantía post venta de a lo menos 365 días corridos, la cual tiene por objeto asegurar que los filtros suministrados cumplan con las especificaciones técnicas establecidas en las presentes Bases y se encuentren libres de defect"}], "pos": {"palabras": 2, "significado": null, "hibrida": 2, "rerank": 3}}, {"pregunta": "¿En cuántos días pagan las facturas en Porvenir?", "corta": "Plazo de pago en Porvenir", "respuesta": "Según las bases de Porvenir, las facturas se pagan a los **30 días**.\n\n- Licitación 874750-46-L125: la Tesorería General de la República paga en un plazo de 30 días, contado desde la fecha de recepción conforme de la factura [1]. Otro fragmento de las mismas bases dice que el pago electrónico es a los 30 días según la fecha de vencimiento de la factura [2].\n- Las bases de esa misma licitación indican que el pago debe hacerse dentro de los 30 días corridos siguientes a la recepción de la factura. Para pagar, la entidad debe certificar antes la recepción conforme [3].\n- Licitación 874750-43-L124: el pago electrónico también es a los 30 días, según la fecha de vencimiento de la factura [5].\n\nSi la factura se rechaza y hay que refacturar, los plazos de pago empiezan a regir desde la aceptación del documento de reemplazo [5]. El fragmento [2] dice lo mismo, pero el texto se corta antes de terminar la frase.\n\nLos fragmentos no precisan si los 30 días son corridos o hábiles en los textos [1], [2] y [5]. Solo [3] dice \"corridos\".", "fuentes": [{"doc": "Hospital de Porvenir (874750-46-L125)", "pagina": 28, "texto": "Se rechazarán facturas que no acompañen la Recepción Conforme y que no respeten las fechas máximas de cumplimiento de servicios. PAGO DE FACTURAS: El pago se efectuará por la Tesorería General de la República en el plazo de 30 (treinta) días, contado desde la fecha de recepción conforme de la factura. Para conocer el estado del pago de la Factura Electrónica, el oferente podrá acceder a los siguientes canales de comunicación: a través del correo electrónico de contabilidad.porvenir@redsalud.gob.cl o fono 61-2452351, 61-2452383, 61-2452323. Para concretar lo anterior, se requiere especificar en"}, {"doc": "Hospital de Porvenir (874750-46-L125)", "pagina": 27, "texto": "que pagará la Factura Electrónica que se encuentre en estado devengada (contabilizada) y disponible para el pago en el Sistema de Información para la Gestión Financiera del Estado (SIGFE), cuyo pago electrónico será a los 30 días, según la fecha de vencimiento de la factura o Dpto. Contabilidad y Presupuesto del Hospital según corresponda a los 30 días y/o la fecha de vencimiento de la factura (Circular N° 9 del 28/04/2020, de la Dirección de Presupuesto (DIPRES). En caso de que la factura de cobro fuera rechazada por haberse reclamado de su contenido u otros reparos por algunas de las causale"}, {"doc": "Hospital de Porvenir (874750-46-L125)", "pagina": 12, "texto": "Pago El/los pago/s al proveedor por los bienes adquiridos o servicios contratados por la entidad licitante, deberá efectuarse por ésta dentro de los 30 días corridos siguientes a la recepción de la factura o del respectivo instrumento tributario de cobro. Con todo, para proceder al pago se requerirá que previamente la entidad licitante certifique la recepción conforme de los bienes y/o servicios adquiridos por aquella. Efectos derivados de incumplimientos del proveedor 1.- Multas La infracción de las obligaciones y prohibiciones establecidas en las presentes bases dará lugar a la aplicación de"}, {"doc": "Hospital de Porvenir (874750-43-L124)", "pagina": 11, "texto": "las facturas más próximas y, de no ser suficiente este monto o en caso de no existir pagos pendientes, se le cobrará directamente, debiendo ser pagada dentro de los 10 días hábiles siguientes a la notificación del requerimiento. Procedimiento para la aplicación de medidas derivadas de incumplimientos Detectada una situación que amerite la aplicación de una multa u otra medida contemplada en las presentes bases, la entidad licitante notificará inmediatamente de ello al adjudicado, personalmente, correo electrónico o por carta certificada, informándole sobre la medida a aplicar y sobre los hecho"}, {"doc": "Hospital de Porvenir (874750-43-L124)", "pagina": 16, "texto": "será a los 30 días, según la fecha de vencimiento de la factura o Dpto. Contabilidad y Presupuesto del Hospital según corresponda a los 30 días y/o la fecha de vencimiento de la factura (Circular N° 9 del 28/04/2020, de la Dirección de Presupuesto (DIPRES) En caso que la factura de cobro fuera rechazada por haberse reclamado de su contenido u otros reparos por algunas de las causales indicadas en el artículo 31 Rechazo de Facturas, el Proveedor deberá refacturar conforme a lo que establece la Ley N°19.983, que regula la transferencia y otorga mérito ejecutivo a la copia de la factura, artículo"}], "pos": {"palabras": 4, "significado": 3, "hibrida": 4, "rerank": 2}}, {"pregunta": "¿Dónde se entregan los filtros en el hospital de Diego de Almagro?", "corta": "Lugar de entrega en Diego de Almagro", "respuesta": "Los filtros se entregan en la Bodega de Mantenimiento del Hospital Florencio Vargas, en Juan Martínez 2200, Diego de Almagro, III Región [2].\n\nEl plazo máximo de entrega es de 10 días hábiles, contados desde la emisión de la Orden de Compra [2].", "fuentes": [{"doc": "Hospital Florencio Vargas Diaz", "pagina": 6, "texto": "6/3 OP HFVD Bases técnicas El Hospital Florencio Vargas Diaz, ubicado en Juan Martínez 2200, Diego de Almagro, III Región, es una instalación nueva, la cual necesita realizar la compra de filtros para las unidades manejadoras de aire, recuperadoras de calor y ventiladores. El hospital cuenta con 35 equipos que requieren filtrado en distintas etapas. Por lo cual se ha generado un listado detallado con el tipo de filtro, cantidad y medidas. Haciendo referencia a las normas EN 779 e ISO 16890, la cual indica la capacidad de filtrado que debe tener el filtro."}, {"doc": "Hospital Florencio Vargas Diaz", "pagina": 8, "texto": "del fabricante indicando pérdida de carga inicial, pérdida de carga final recomendada, eficiencia y dimensiones exactas. 2. Certificados de Calidad: Certificación de ensayos según norma ISO 16890, ASHRAE 52.2 o EN 1822 expedida por un laboratorio independiente o certificado por el fabricante. PLAZO Y CONDICIONES DE ENTREGA • Lugar de entrega: Bodega de Mantenimiento del Hospital Florencio Vargas, ubicada en: Juan Martínez 2200, Diego de Almagro, III Región • Plazo de entrega: El plazo máximo de entrega será de 10 días hábiles contados desde la emisión de la Orden de Compra. • Garantía Técnica:"}, {"doc": "Hospital Florencio Vargas Diaz", "pagina": 8, "texto": "8/3 OP HFVD REQUISITOS GENERALES Y EMBALAJE • Empaque y Almacenamiento: Los filtros (en especial los de clase HEPA) deberán ser entregados en bolsas plásticas herméticas selladas de fábrica y dentro de cajas de cartón corrugado de alta resistencia para evitar contaminación o daño mecánico durante el transporte. • Rotulación: Cada filtro debe incluir una etiqueta legible con: nombre del fabricante, modelo, dimensiones, dirección de flujo de aire recomendada y clasificación de eficiencia según norma. CERTIFICACIONES Y DOCUMENTACIÓN TÉCNICA A PRESENTAR Los oferentes deberán adjuntar obligatoriame"}, {"doc": "Hospital de Melipilla", "pagina": 29, "texto": "entrega de los filtros en la bodega de abastecimiento del hospital, ubicada en Av. Vicuña Mackenna 1268, Melipilla. El lugar de destino será fijado unilateralmente por el Hospital y notificado al proveedor mediante la emisión de la correspondiente Orden de Compra. Las recepciones se efectuarán exclusivamente de lunes a viernes, en horario de 09:00 a 14:00 horas. 29"}, {"doc": "HHHA Temuco", "pagina": 34, "texto": "por el Adjudicatario en la presente Licitación, la cual no superará el 25% del total requerido por cada solicitud. Cada Filtro debe ser entregado herméticamente en su embalaje de fábrica, de no ser así, las cantidades parcializadas serán rechazadas, debiendo el Adjudicatario entregar nuevas unidades sin costo alguno para el Hospital. Los filtros que sean rechazados por no encontrarse sellados, estar rotos, abiertos, golpeados, medidas no correspondientes, sin su respectivo certificado, no ser del grupo solicitado o que no cumplen con los requerimientos solicitados en las presentes bases, deber"}], "pos": {"palabras": 1, "significado": 1, "hibrida": 1, "rerank": 1}}, {"pregunta": "¿Qué equipos de laboratorio usan los filtros que compra la Comisión de Energía Nuclear?", "corta": "¿Para qué equipos son los filtros?", "respuesta": "Según los fragmentos, los filtros son para:\n\n- **Celdas de producción de radiofármacos.** La CCHEN requiere el suministro de filtros para estas celdas [1][2][3].\n- **Sistemas de ventilación del laboratorio de Radioquímica de Lo Aguirre.** Los filtros buscan asegurar la calidad y eficiencia de esos sistemas, y deben ser compatibles con el sistema de ventilación existente [1][2].\n\nLos modelos mencionados son CELLULE ACTICARB, ABSOLUTE VGXL13 y FARR 30/30 [1][2]. Las bases técnicas los citan solo como referencia de compatibilidad con el sistema instalado, y aceptan equivalentes que garanticen plena compatibilidad [3].\n\nSobre la marca o el modelo de las celdas, o de otros equipos concretos del laboratorio: No aparece en los documentos recuperados.", "fuentes": [{"doc": "CCHEN", "pagina": 2, "texto": "COMISIÓN CHILENA DE ENERGÍA NUCLEAR DIVISIÓN CORPORATIVA DEPTO. ADQUISICIONES Y PROCESOS FINANCIEROS RESOLUCIÓN EXENTA DE ADMINISTRACIÓN Nº 69/2026 Santiago, julio 23 de 2026 Nombre de la Licitación Filtros de Sistema de Ventilación para Laboratorio Radioquímica Objetivo de la Adquisición La Comisión Chilena de Energía Nuclear (CCHEN) requiere adquirir el suministro de filtros para sus celdas de producción de Radiofármacos, incluyendo los modelos CELLULE ACTICARB, ABSOLUTE VGXL13 y FARR 30/30, destinados a asegurar la calidad y eficiencia en los sistemas de ventilación del laboratorio de Radio"}, {"doc": "CCHEN", "pagina": 2, "texto": "Formato Bases Técnicas. FOR-CCHEN-191. Adquisiciones de Bienes y Servicios en el País y el Extranjero. PRC-CCHEN-042/v09/Sep. 2025. Condiciones Generales Bases Administrativas Las presentes Bases Administrativas se complementan con: Bases Técnicas, Anexo y Ficha de Licitación ID 872-29-LE26. Nombre de la Licitación Filtros de Sistema de Ventilación para Laboratorio Radioquímica Objetivo de la Adquisición La Comisión Chilena de Energía Nuclear (CCHEN) requiere adquirir el suministro de filtros para sus celdas de producción de Radiofármacos, incluyendo los modelos CELLULE ACTICARB, ABSOLUTE VGXL"}, {"doc": "CCHEN", "pagina": 2, "texto": "Formato Bases Técnicas. FOR-CCHEN-192. Adquisiciones de Bienes y Servicios en el País y el Extranjero. PRC-CCHEN-042/v09/Sep. 2025. 1. OBJETIVO DE LA COMPRA La Comisión Chilena de Energía Nuclear (CCHEN) requiere el suministro de filtros para sus celdas de producción de radiofármacos. Los modelos CELLULE ACTICARB, ABSOLUTE VGXL13 y FARR 30/30 se mencionan únicamente como referencia de compatibilidad con el sistema instalado en el laboratorio de Radioquímica de Lo Aguirre. Se aceptarán productos equivalentes, siempre que garanticen plena compatibilidad con el equipo o sistema existente y cumpla"}, {"doc": "CCHEN", "pagina": 1, "texto": "COMISIÓN CHILENA DE ENERGÍA NUCLEAR DIVISIÓN CORPORATIVA DEPTO. ADQUISICIONES Y PROCESOS FINANCIEROS RESOLUCIÓN EXENTA DE ADMINISTRACIÓN Nº 69/2026 Santiago, julio 23 de 2026 Aprueba bases de licitación pública ID 872-29LE26, para la adquisición de “Filtros de Sistema de Ventilación para Laboratorio Radioquímica”. VISTOS: a) Lo dispuesto en la letra e) del artículo 10°, de la Ley N° 16.319, que Crea la Comisión Chilena de Energía Nuclear; b) Lo dispuesto en la Ley N° 21.796, de Presupuestos del Sector Público correspondiente al año 2026; c) Lo dispuesto en la Ley de N° 19.886 de bases sobre co"}, {"doc": "CCHEN", "pagina": 1, "texto": "19.886; e) El Decreto Exento N°100 de 2024 del Ministerio de Energía, que establece el orden de subrogación al Jefe de la División de la División de Producción y Servicios, señor Richard González Zúñiga para el cargo de Director Ejecutivo de la Comisión Chilena de Energía Nuclear. f) La Resolución Exenta RA Nº29/77/2023, de 25 septiembre de 2023, que nombra a Richard González Zúñiga como ADP de segundo nivel jerárquico; g) La Resolución Exenta N°151/2025, que contempla la delegación de facultades del Consejo Directivo de la CCHEN al Director Ejecutivo; h) El Formulario de Aprobación de Bases d"}], "pos": {"palabras": 3, "significado": 1, "hibrida": 1, "rerank": 1}}], "metricas": [{"m": "Palabras", "r1": 28, "r5": 52}, {"m": "Significado", "r1": 28, "r5": 56}, {"m": "Híbrida", "r1": 36, "r5": 80}, {"m": "+ Reranker", "r1": 52, "r5": 84}]};
+const MET = [["palabras","Palabras"],["significado","Significado"],["hibrida","Híbrida"],["rerank","+ Reranker"]];
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function md(t){
+  const out=[]; let ul=false;
+  for (let line of t.split("\n")){
+    line=line.trim();
+    if(!line){ if(ul){out.push("</ul>");ul=false} continue }
+    let h=esc(line).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")
+      .replace(/\[(\d)\]/g,'<button class="cite" data-n="$1" aria-pressed="false" aria-label="Ver fuente $1">$1</button>');
+    if(/^[-•] /.test(line)){ if(!ul){out.push("<ul>");ul=true} out.push("<li>"+h.slice(2)+"</li>") }
+    else { if(ul){out.push("</ul>");ul=false} out.push("<p>"+h+"</p>") }
+  }
+  if(ul) out.push("</ul>");
+  return out.join("");
+}
+function show(i){
+  const d=DEMO.preguntas[i];
+  document.querySelectorAll(".chip").forEach((c,j)=>c.setAttribute("aria-pressed", j===i));
+  $("q").textContent=d.pregunta;
+  $("ans").innerHTML=md(d.respuesta);
+  $("how").innerHTML=MET.map(([k,l])=>{const p=d.pos[k];return `<div class="${p?'hit':'no'}"><div class="m">${l}</div><div class="p">${p?'#'+p:'—'}</div></div>`}).join("");
+  $("src").innerHTML=d.fuentes.map((f,j)=>`<div class="srcitem" id="s${j+1}"><div class="meta"><b>[${j+1}]</b><span>${esc(f.doc)}</span><span>p. ${f.pagina}</span></div><div class="txt">${esc(f.texto)}</div></div>`).join("");
+  $("ans").querySelectorAll(".cite").forEach(b=>b.addEventListener("click",()=>{
+    const n=b.dataset.n;
+    $("ans").querySelectorAll(".cite").forEach(x=>x.setAttribute("aria-pressed", x.dataset.n===n));
+    document.querySelectorAll(".srcitem").forEach(s=>s.classList.toggle("on", s.id==="s"+n));
+    const el=$("s"+n); if(el) el.scrollIntoView({block:"nearest",behavior:"smooth"});
+  }));
+}
+$("chips").innerHTML=DEMO.preguntas.map((d,i)=>`<button class="chip" aria-pressed="false">${esc(d.corta)}</button>`).join("");
+document.querySelectorAll(".chip").forEach((c,i)=>c.addEventListener("click",()=>show(i)));
+show(0);
+
+// Chart
+(function(){
+  const W=760,H=250,L=110,R=20,T=16,B=34, rows=DEMO.metricas, bh=16, gap=10, gh=(H-T-B)/rows.length;
+  const x=v=>L+(W-L-R)*v/100;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Recall@1 y Recall@5 por método">`;
+  for(const v of [0,25,50,75,100]) s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-B}" stroke="var(--line)"/><text x="${x(v)}" y="${H-B+18}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="JetBrains Mono,monospace">${v}%</text>`;
+  rows.forEach((r,i)=>{
+    const y=T+i*gh+(gh-2*bh-4)/2;
+    s+=`<text x="${L-12}" y="${y+bh+4}" text-anchor="end" font-size="13" fill="var(--ink)" font-family="Inter,sans-serif">${r.m}</text>`;
+    s+=`<rect x="${L}" y="${y}" width="${x(r.r1)-L}" height="${bh}" rx="3" fill="var(--muted)" opacity=".55"/><text x="${x(r.r1)+6}" y="${y+12}" font-size="11" fill="var(--muted)" font-family="JetBrains Mono,monospace">${r.r1}%</text>`;
+    s+=`<rect x="${L}" y="${y+bh+4}" width="${x(r.r5)-L}" height="${bh}" rx="3" fill="var(--accent)"/><text x="${x(r.r5)+6}" y="${y+bh+16}" font-size="11" font-weight="600" fill="var(--accent)" font-family="JetBrains Mono,monospace">${r.r5}%</text>`;
+  });
+  $("chart").innerHTML=s+"</svg>";
+})();
+
+// Prioritizer (example data)
+const FACT=[["tipo","Gravedad del tipo de falla",30],["frec","Frecuencia",25],["mtbf","Tiempo entre fallas (más corto = peor)",25],["garantia","Costo de garantía",20]];
+const EQ=[
+ {n:"Camión 930E · motor de tracción",d:"Falla eléctrica en rueda",tipo:9,frec:4,mtbf:6,garantia:8},
+ {n:"Pala 4100XPC · sistema hidráulico",d:"Fuga en cilindro de levante",tipo:7,frec:7,mtbf:7,garantia:5},
+ {n:"Camión 830E · motor diésel",d:"Sobretemperatura recurrente",tipo:8,frec:8,mtbf:8,garantia:6},
+ {n:"Perforadora · compresor de aire",d:"Baja presión de descarga",tipo:6,frec:6,mtbf:5,garantia:4},
+ {n:"Bulldozer D475 · tren de rodaje",d:"Desgaste prematuro",tipo:4,frec:5,mtbf:3,garantia:7},
+ {n:"Motoniveladora · transmisión",d:"Cambio de marcha errático",tipo:5,frec:3,mtbf:4,garantia:3},
+ {n:"Cargador WA1200 · frenos",d:"Alarma de presión de frenos",tipo:9,frec:2,mtbf:2,garantia:2},
+];
+const W8={}; FACT.forEach(f=>W8[f[0]]=f[2]);
+$("sliders").innerHTML=FACT.map(([k,l,v])=>`<div class="slider"><label for="w-${k}"><span>${l}</span><output id="o-${k}">${v}%</output></label><input type="range" id="w-${k}" min="0" max="100" step="5" value="${v}"></div>`).join("")+`<p class="muted" style="font-size:.8rem">Cada factor va de 0 a 10. El puntaje es el promedio ponderado por los pesos.</p>`;
+function rank(){
+  const tot=Object.values(W8).reduce((a,b)=>a+b,0)||1;
+  FACT.forEach(([k])=>$("o-"+k).textContent=Math.round(W8[k]/tot*100)+"%");
+  const r=EQ.map(e=>({...e,s:FACT.reduce((a,[k])=>a+e[k]*W8[k],0)/tot})).sort((a,b)=>b.s-a.s);
+  $("rank").innerHTML=r.map((e,i)=>`<li><span class="pos">${i+1}</span><span class="name">${esc(e.n)}<small>${esc(e.d)}</small></span><span class="bar"><span style="width:${e.s*10}%"></span></span><span class="sc">${e.s.toFixed(1)}</span></li>`).join("");
+}
+FACT.forEach(([k])=>$("w-"+k).addEventListener("input",ev=>{W8[k]=+ev.target.value;rank()}));
+rank();
+
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// count-up (valor final ya visible en reposo)
+if(!RM){document.querySelectorAll("[data-c]").forEach(el=>{const end=+el.dataset.c;const t0=performance.now();const d=1400;
+  (function f(now){const k=Math.min(1,(now-t0)/d);el.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})}
+// demo en vivo del hero
+(function(){
+  const plain=s=>s.replace(/\*\*(.+?)\*\*/g,"$1").replace(/\s*\[\d\]/g,"");
+  const first=r=>{const l=r.split("\n").map(x=>x.trim()).filter(Boolean);let s=l[0];if(s.length<90&&l[1])s+=" "+l[1].replace(/^[-•] /,"");return s.length>260?s.slice(0,257)+"…":s};
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  const q=$("lq"),r=$("lr"),s=$("ls"),st=[...document.querySelectorAll("#lsteps .step")];
+  async function ciclo(i){
+    const d=DEMO.preguntas[i%DEMO.preguntas.length];
+    r.style.opacity=0;s.style.opacity=0;st.forEach(x=>x.classList.remove("on"));
+    q.innerHTML="";const txt=d.pregunta;
+    if(RM){q.textContent=txt}else{for(let k=1;k<=txt.length;k++){q.innerHTML=esc(txt.slice(0,k))+'<span class="caret"></span>';await sleep(28)}}
+    for(const x of st){x.classList.add("on");await sleep(RM?0:320)}
+    r.innerHTML=esc(plain(first(d.respuesta))).replace(/(\d[\d.,]*\s?(%|días?|d[ií]as corridos))/g,"<b>$1</b>");
+    const docs=[...new Set(d.fuentes.slice(0,3).map(f=>f.doc.replace(/\s*\(.*\)$/,"")+" · p. "+f.pagina))];
+    s.innerHTML=docs.map(x=>`<span>${esc(x)}</span>`).join("");
+    r.style.opacity=1;s.style.opacity=1;
+    q.innerHTML=esc(txt);
+    if(!RM){await sleep(6500);ciclo(i+1)}
+  }
+  ciclo(0);
+})();
+// rajo abierto: terrazas como curvas de nivel
+(function(){
+  const c=$("pit"),x=c.getContext("2d");let w,h,dpr,t=0;
+  function size(){dpr=devicePixelRatio||1;w=c.clientWidth;h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  function col(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+  function draw(){
+    x.clearRect(0,0,w,h);const cx=w*.78,cy=h*.55,line=col("--line"),acc=col("--accent");
+    for(let i=1;i<=16;i++){
+      const R=i*Math.max(w,h)*.045;x.beginPath();
+      for(let a=0;a<=Math.PI*2+.01;a+=.06){
+        const n=Math.sin(a*3+i*.7+t*.25)*R*.06+Math.cos(a*5-i*.4)*R*.035;
+        const px=cx+Math.cos(a)*(R*1.35+n),py=cy+Math.sin(a)*(R*.8+n*.6);
+        a?x.lineTo(px,py):x.moveTo(px,py)}
+      x.strokeStyle=i===6?acc:line;x.globalAlpha=i===6?.55:.9;x.lineWidth=i%4===0?1.4:1;x.stroke()}
+    x.globalAlpha=1;
+  }
+  size();draw();addEventListener("resize",()=>{size();draw()});
+  if(!RM){(function loop(){t+=.016;draw();requestAnimationFrame(loop)})()}
+})();
+</script>
+
+</body>
+</html>
