@@ -132,6 +132,27 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font-size:.9rem;
 .contact{display:flex;flex-wrap:wrap;gap:10px 24px;font:500 .95rem var(--mono);color:var(--ink);user-select:all}
 .contact span{user-select:all}
 
+
+/* Más proyectos */
+.band{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.band{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.band>div{border-left:3px solid var(--accent);padding:4px 0 4px 14px;min-width:0}
+.band .n{font:700 2rem/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.band .t{font-size:.84rem;color:var(--muted);margin-top:4px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card .ico{width:38px;height:38px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.card .ico svg{width:20px;height:20px}
+.card p{font-size:.9rem;color:var(--muted)}
+.card .stack2{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.card .stack2 span{font:500 .68rem var(--mono);border:1px solid var(--line);border-radius:4px;padding:2px 6px;color:var(--muted)}
+.card a.go{font-weight:600;font-size:.88rem}
+.card.wide{grid-column:span 2}
+@media (max-width:560px){.card.wide{grid-column:auto}}
+
 /* Nav */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -176,6 +197,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <a class="l" href="#buscador">Demo: buscador</a>
   <a class="l" href="#fallas">Demo: fallas</a>
   <a class="l" href="#sistema">Sistema en producción</a>
+  <a class="l" href="#mas">Más proyectos</a>
+  <a class="l" href="#tiempo-libre">Tiempo libre</a>
   <a class="l" href="#ideas">Pilotos</a>
   <a class="cta" href="#contacto">Contacto</a>
 </div></nav>
@@ -311,6 +334,26 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="col"><h3>Datos</h3><p>Un proceso en Python descarga licitaciones y órdenes de compra de la API de Mercado Público a PostgreSQL. Con eso dimensioné un mercado de <b>unos $550 millones al año</b> y armé un dashboard de precios. Un agente audita la calidad de cada carga.</p></div>
     <div class="col"><h3>Costo y seguridad</h3><p>Bajé cada llamada automática de <b>47 mil a 750 tokens</b> partiendo desde el grafo en vez de releer todo. Los agentes citan textual, las claves no salen del equipo y nada se envía sin aprobación.</p></div>
   </div>
+</section>
+
+
+<section id="mas" class="stack" style="gap:22px">
+  <div class="eyebrow">Más en JPMetals</div>
+  <h2>Lo demás que construí para la empresa</h2>
+  <div class="grid3"><article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div><h3>Sitio web jpmetals.cl</h3><p>Diseñé y programé el sitio de la empresa, que se convirtió en un canal de ventas nuevo.</p><div class="stack2"><span>HTML</span><span>CSS</span><span>JS</span><span>SEO</span></div></article><article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7M14 20h3"/></svg></div><h3>App de bodega con QR</h3><p>Control de inventario: cada caja con su código QR, stock calculado desde los movimientos y acceso con login.</p><div class="stack2"><span>PWA</span><span>Supabase</span><span>QR</span></div></article><article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></div><h3>Carga de contenedores</h3><p>Optimización de cómo cargar cada contenedor importado, para pagar menos flete.</p><div class="stack2"><span>Python</span><span>optimización</span></div></article><article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l2 4h14l2-4M5 17V9h14v8M9 9V5h6v4"/></svg></div><h3>Compras internacionales</h3><p>Proveedores en China y Turquía: bajé el transporte hasta 37 % comparando cotizaciones, y el inventario inicial hasta 75 % con compras por etapas.</p><div class="stack2"><span>negociación</span><span>logística</span><span>comex</span></div></article><article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></div><h3>Licitaciones de punta a punta</h3><p>Un flujo de 8 pasos donde los agentes leen las bases, detectan requisitos escondidos y un revisor audita cada documento antes de subirlo.</p><div class="stack2"><span>agentes</span><span>OCR</span><span>control de calidad</span></div></article><article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16l4-5 4 3 5-7"/></svg></div><h3>Estudios técnicos para clientes</h3><p>Presentaciones de diagnóstico y propuestas para clientes industriales, como una sala de aire comprimido.</p><div class="stack2"><span>análisis</span><span>PowerPoint</span></div></article></div>
+</section>
+
+<section id="tiempo-libre" class="stack" style="gap:22px">
+  <div class="eyebrow">En mi tiempo libre</div>
+  <h2>Mi propia oficina de agentes, funcionando todos los días</h2>
+  <p class="muted">Fuera del trabajo uso Claude para todo: mi proyecto musical, mis videos, mi salud y hasta esta búsqueda de trabajo. Lo armé como un sistema con tres «mundos» separados, cada uno con sus agentes, sus reglas y su memoria, y un panel central desde donde lo controlo.</p>
+  <div class="band">
+    <div><div class="n"><span data-c="89">89</span></div><div class="t">agentes especializados, cada uno con su rol y sus límites</div></div>
+    <div><div class="n"><span data-c="66">66</span></div><div class="t">skills: rutinas que se activan con una palabra</div></div>
+    <div><div class="n"><span data-c="98">98</span></div><div class="t">procesos automáticos programados (de día y de noche)</div></div>
+    <div><div class="n">3</div><div class="t">mundos separados: empresa, proyecto personal y finanzas</div></div>
+  </div>
+  <div class="grid3"><article class="card wide"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8M16 7.5l-3 8M8.5 6h7"/></svg></div><h3>Una red que sabe dónde está todo</h3><p>Un grafo que conecta archivos, correos, tareas, canciones y procesos. Cualquier pregunta parte desde ahí y gasta muy pocos tokens.</p><div class="stack2"><span>grafos</span><span>Python</span><span>contexto</span></div></article><article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Un guardián que repara solo</h3><p>Un agente revisa los 98 procesos, arregla lo que se cayó sin pedir permiso y solo me avisa lo que no pudo resolver.</p><div class="stack2"><span>monitoreo</span><span>launchd</span></div></article><article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></div><h3>Editor de vlogs propio</h3><p>Isi Studio: transcribe con Whisper, adapta los subtítulos al chileno, propone memes por emoción y renderiza en 4K con ffmpeg. Yo reviso cada corte antes del final.</p><div class="stack2"><span>Whisper</span><span>ffmpeg</span><span>agentes</span></div></article><article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div><h3>Producción musical con Claude</h3><p>Una rutina nocturna que trabaja mis canciones en Ableton Live (conectado por MCP): nivela las voces frase por frase y me deja la demo lista en Drive al despertar.</p><div class="stack2"><span>MCP</span><span>Ableton</span><span>audio</span></div></article><article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16l4-5 4 3 5-7"/></svg></div><h3>Trading en papel con agentes que se contradicen</h3><p>Un analista propone; tres escépticos independientes intentan matar la idea; un gestor de riesgo tiene veto. Nunca toca dinero real: es un laboratorio de decisiones.</p><div class="stack2"><span>multi-agente</span><span>riesgo</span><span>SQL</span></div></article><article class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-2-2-6-1.5-6 3 0 5 3 10 6 10s6-5 6-10c0-4.5-4-5-6-3z"/><path d="M12 7c0-2 1-3.5 3-4"/></svg></div><h3>Nutri, app de alimentación</h3><p>App instalable en el celular con calorías, macros, metas desde composición corporal, plan de comidas automático y recetario.</p><a class="go" href="https://isidorairribarrajp.github.io/nutri/" target="_blank" rel="noopener">Abrir la app ↗</a><div class="stack2"><span>PWA</span><span>JavaScript</span></div></article><article class="card wide"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 12h18"/></svg></div><h3>Esta búsqueda de trabajo</h3><p>Busca ofertas cada día, filtra por calce real, adapta el CV a cada aviso y llena los formularios de postulación. Nada se envía sin mi aprobación.</p><div class="stack2"><span>Playwright</span><span>agentes</span><span>Python</span></div></article></div>
 </section>
 
 <!-- BHP -->
